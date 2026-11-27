@@ -53,31 +53,31 @@ export default function AddressForm({ initialValues, onSubmit, onCancel, submitL
         <form className="form" onSubmit={handleSubmit}>
             <label>
                 Label (e.g. Home)
-                <input name="label" value={values.label} onChange={handleChange} required />
+                <input name="label" value={values.label} onChange={handleChange} required minLength={2} maxLength={40} />
             </label>
             <label>
                 Recipient name
-                <input name="recipientName" value={values.recipientName} onChange={handleChange} required />
+                <input name="recipientName" value={values.recipientName} onChange={handleChange} required minLength={2} maxLength={80} />
             </label>
             <label>
                 Phone
-                <input name="phone" value={values.phone} onChange={handleChange} required />
+                <input name="phone" value={values.phone} onChange={handleChange} required minLength={7} maxLength={20} />
             </label>
             <label>
                 Street
-                <input name="street" value={values.street} onChange={handleChange} required />
+                <input name="street" value={values.street} onChange={handleChange} required minLength={5} maxLength={200} />
             </label>
             <label>
                 City
-                <input name="city" value={values.city} onChange={handleChange} required />
+                <input name="city" value={values.city} onChange={handleChange} required minLength={2} maxLength={80} />
             </label>
             <label>
                 State / governorate (optional)
-                <input name="state" value={values.state ?? ''} onChange={handleChange} />
+                <input name="state" value={values.state ?? ''} onChange={handleChange} maxLength={80} />
             </label>
             <label>
                 Postal code (optional)
-                <input name="postalCode" value={values.postalCode ?? ''} onChange={handleChange} />
+                <input name="postalCode" value={values.postalCode ?? ''} onChange={handleChange} maxLength={20} />
             </label>
             <label className="checkbox">
                 <input type="checkbox" name="isDefault" checked={values.isDefault} onChange={handleChange} />

@@ -24,10 +24,18 @@ api.interceptors.request.use((config) => {
 
 api.interceptors.response.use(
     (response) => response,
-    (error) => {
-        const sentToken = Boolean(error.config?.headers?.Authorization);
-        if (error.response?.status === 401 && sentToken && unauthorizedHandler) {
-            unauthorizedHandler();
+    async (error) => {
+        const config = error.config;
+        const sentToken = Boolean(config?.headers?.Authorization);
+
+        if (error.response?.status === 401 && sentToken && unauthorizedHandler && !config.skipSessionCheck) {
+            // Only end the session if the token issuer (User service) also rejects the token.
+            // A 401 from some other service is that service's problem, not an expired session.
+            try {
+                await api.get('/users/me', { skipSessionCheck: true });
+            } catch (checkError) {
+                if (checkError.response?.status === 401) unauthorizedHandler();
+            }
         }
         return Promise.reject(error);
     }

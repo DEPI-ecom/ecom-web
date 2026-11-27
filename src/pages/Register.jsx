@@ -46,37 +46,23 @@ export default function Register() {
             <form className="form" onSubmit={handleSubmit}>
                 <label>
                     Name
-                    <input name="name" value={form.name} onChange={handleChange} required autoComplete="name" />
+                    <input name="name" value={form.name} onChange={handleChange} required minLength={2} maxLength={80} autoComplete="name" />
                 </label>
                 <label>
                     Email
                     <input type="email" name="email" value={form.email} onChange={handleChange} required autoComplete="email" />
                 </label>
                 <label>
-                    Phone
-                    <input type="tel" name="phone" value={form.phone} onChange={handleChange} required autoComplete="tel" />
+                    Phone (7–20 characters)
+                    <input type="tel" name="phone" value={form.phone} onChange={handleChange} required minLength={7} maxLength={20} autoComplete="tel" />
                 </label>
                 <label>
-                    Password
-                    <input
-                        type="password"
-                        name="password"
-                        value={form.password}
-                        onChange={handleChange}
-                        required
-                        autoComplete="new-password"
-                    />
+                    Password (8–72 characters)
+                    <input type="password" name="password" value={form.password} onChange={handleChange} required minLength={8} maxLength={72} autoComplete="new-password" />
                 </label>
                 <label>
                     Confirm password
-                    <input
-                        type="password"
-                        name="confirmPassword"
-                        value={form.confirmPassword}
-                        onChange={handleChange}
-                        required
-                        autoComplete="new-password"
-                    />
+                    <input type="password" name="confirmPassword" value={form.confirmPassword} onChange={handleChange} required minLength={8} maxLength={72} autoComplete="new-password" />
                 </label>
                 {localError && <StatusMessage type="error">{localError}</StatusMessage>}
                 <ErrorMessage error={error} />
